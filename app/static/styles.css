@@ -450,6 +450,10 @@ p {
 .pill.type-business_flow     { background: #e6f5fb; color: #0e5a78; border-color: #bbe0ee; }
 .pill.type-api_definition    { background: #eef2f6; color: #233346; border-color: #cfd6df; }
 .pill.type-sql_definition    { background: #fbeaf2; color: #7a1f4a; border-color: #f0c4d8; }
+.pill.type-doc_change_history_sheet              { background: #f4f1e8; color: #5c4a1f; border-color: #ddd3b8; }
+.pill.type-api_logic_flow_explanation_sheet      { background: #e3f0f7; color: #1f4f6b; border-color: #b8d6e6; }
+.pill.type-api_standard_specification_sheet      { background: #dde7ee; color: #1c2f42; border-color: #b8c6d4; }
+.pill.type-table_data_mapping_specification_sheet { background: #ede5f7; color: #3d2670; border-color: #cebbe6; }
 .pill.type-unknown           { background: #f1f1f3; color: #5a6578; border-color: var(--border); }
 
 .classify-table {

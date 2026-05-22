@@ -22,6 +22,10 @@ class SheetType:
     BUSINESS_FLOW: Final[str] = "business_flow"
     API_DEFINITION: Final[str] = "api_definition"
     SQL_DEFINITION: Final[str] = "sql_definition"
+    DOC_CHANGE_HISTORY_SHEET: Final[str] = "doc_change_history_sheet"
+    API_LOGIC_FLOW_EXPLANATION_SHEET: Final[str] = "api_logic_flow_explanation_sheet"
+    API_STANDARD_SPECIFICATION_SHEET: Final[str] = "api_standard_specification_sheet"
+    TABLE_DATA_MAPPING_SPECIFICATION_SHEET: Final[str] = "table_data_mapping_specification_sheet"
     UNKNOWN: Final[str] = "unknown"
 
     @classmethod
@@ -36,6 +40,10 @@ class SheetType:
             cls.BUSINESS_FLOW,
             cls.API_DEFINITION,
             cls.SQL_DEFINITION,
+            cls.DOC_CHANGE_HISTORY_SHEET,
+            cls.API_LOGIC_FLOW_EXPLANATION_SHEET,
+            cls.API_STANDARD_SPECIFICATION_SHEET,
+            cls.TABLE_DATA_MAPPING_SPECIFICATION_SHEET,
             cls.UNKNOWN,
         )
 
@@ -54,5 +62,9 @@ SHEET_TYPE_DESCRIPTIONS: Final[dict[str, str]] = {
     SheetType.BUSINESS_FLOW: "Workflow / business process descriptions",
     SheetType.API_DEFINITION: "API request / response specifications",
     SheetType.SQL_DEFINITION: "SQL statement specifications",
+    SheetType.DOC_CHANGE_HISTORY_SHEET: "Document change history / revision log",
+    SheetType.API_LOGIC_FLOW_EXPLANATION_SHEET: "API logic / batch processing flow explanation",
+    SheetType.API_STANDARD_SPECIFICATION_SHEET: "API standard specification (request/response)",
+    SheetType.TABLE_DATA_MAPPING_SPECIFICATION_SHEET: "Table data edit / mapping specification",
     SheetType.UNKNOWN: "Could not be classified",
 }
