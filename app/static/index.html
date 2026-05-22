@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Excel Spec Parser</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Excel Spec Parser</span>
+      </div>
+      <span class="brand-tag">Phase 1 &amp; 2 &middot; .xlsx &rarr; JSON &rarr; sheet classification</span>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <h1>Upload a workbook</h1>
+        <p class="muted">
+          Drop an <code>.xlsx</code> file below or click to choose one. The server
+          parses the workbook and returns normalized JSON suitable for downstream
+          processing.
+        </p>
+
+        <form id="upload-form" novalidate>
+          <label id="dropzone" for="file-input" class="dropzone">
+            <input
+              id="file-input"
+              name="file"
+              type="file"
+              accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+              hidden
+            />
+            <div class="dropzone-inner">
+              <div class="dropzone-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3v12" />
+                  <path d="m7 8 5-5 5 5" />
+                  <path d="M5 21h14a2 2 0 0 0 2-2v-4" />
+                  <path d="M3 15v4a2 2 0 0 0 2 2" />
+                </svg>
+              </div>
+              <div class="dropzone-text">
+                <strong>Drop your .xlsx here</strong>
+                <span class="muted">or click to browse</span>
+              </div>
+              <div id="file-label" class="file-label" hidden></div>
+            </div>
+          </label>
+
+          <div class="actions">
+            <button id="upload-btn" type="submit" class="btn btn-primary" disabled>
+              Upload &amp; parse
+            </button>
+            <button id="reset-btn" type="button" class="btn btn-ghost" disabled>
+              Reset
+            </button>
+          </div>
+        </form>
+
+        <div id="status" class="status" hidden role="status" aria-live="polite"></div>
+      </section>
+
+      <section id="result-card" class="card" hidden>
+        <h2>Result</h2>
+        <dl class="meta-grid">
+          <div>
+            <dt>Workbook</dt>
+            <dd id="result-workbook">&mdash;</dd>
+          </div>
+          <div>
+            <dt>Sheets</dt>
+            <dd id="result-sheets">&mdash;</dd>
+          </div>
+          <div class="full">
+            <dt>Output file</dt>
+            <dd id="result-output">&mdash;</dd>
+          </div>
+        </dl>
+
+        <div class="result-actions">
+          <button id="preview-btn" type="button" class="btn btn-secondary">
+            Preview JSON
+          </button>
+          <button id="classify-btn" type="button" class="btn btn-primary">
+            Classify sheets
+          </button>
+          <button id="copy-btn" type="button" class="btn btn-ghost" hidden>
+            Copy JSON
+          </button>
+        </div>
+
+        <pre id="json-preview" class="json-preview" hidden></pre>
+      </section>
+
+      <section id="classify-card" class="card" hidden>
+        <h2>Sheet classification (Phase 2)</h2>
+        <p class="muted">
+          Identify each worksheet's purpose using deterministic name +
+          keyword + structural rules. Optionally supply a project context to
+          bias the classifier with your project's vocabulary.
+        </p>
+
+        <details class="context-panel">
+          <summary>Project context (optional)</summary>
+          <div class="context-grid">
+            <label class="field">
+              <span>Project type</span>
+              <input id="ctx-project-type" type="text" placeholder="e.g. WMS, EC, banking" />
+            </label>
+            <label class="field full">
+              <span>Sheet hints (JSON: substring → sheet_type)</span>
+              <textarea
+                id="ctx-sheet-hints"
+                rows="3"
+                placeholder='{"一覧項目": "list_definition", "登録": "register_logic"}'
+              ></textarea>
+            </label>
+            <label class="field full">
+              <span>Terminology (JSON: term → translation)</span>
+              <textarea
+                id="ctx-terminology"
+                rows="3"
+                placeholder='{"倉庫": "warehouse"}'
+              ></textarea>
+            </label>
+          </div>
+        </details>
+
+        <div class="result-actions">
+          <button id="run-classify-btn" type="button" class="btn btn-primary">
+            Run classification
+          </button>
+          <button id="classify-json-btn" type="button" class="btn btn-secondary" hidden>
+            View JSON
+          </button>
+          <a id="classify-download" class="btn btn-ghost" hidden>Download</a>
+        </div>
+
+        <div id="classify-status" class="status" hidden role="status" aria-live="polite"></div>
+
+        <div id="classify-summary" class="classify-summary" hidden></div>
+
+        <div id="classify-table-wrap" hidden>
+          <table class="classify-table">
+            <thead>
+              <tr>
+                <th>Sheet</th>
+                <th>Type</th>
+                <th>Confidence</th>
+                <th>Score</th>
+                <th>Matched rules</th>
+              </tr>
+            </thead>
+            <tbody id="classify-tbody"></tbody>
+          </table>
+        </div>
+
+        <pre id="classify-json" class="json-preview" hidden></pre>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span class="muted">Built with FastAPI &middot; no client build step</span>
+    </footer>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
